@@ -2,6 +2,7 @@ using AddisEats.Api.MenuItemServices;
 using AddisEats.Api.Services.RestaurantServices;
 using AddisEats.Api.Services.OrderServices;
 using Microsoft.AspNetCore.Mvc;
+using  AddsEats.Api.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -57,6 +58,9 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+app.UseMiddleware<RequestTimingMiddleware>();
+app.UseMiddleware<CorrelationIdMiddleware>();
 
 app.UseHttpsRedirection();
 
