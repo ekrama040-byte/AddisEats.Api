@@ -1,6 +1,7 @@
 using AddisEats.Api.MenuItemServices;
 using AddisEats.Api.Services.RestaurantServices;
 using AddisEats.Api.Services.OrderServices;
+using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -33,6 +34,22 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
+//Custom Middleware 1
+app.Use(async (context,next)=>
+{
+    Console.WriteLine("The request is coming");
+    await next(context);
+    Console.WriteLine("The request is still going out");
+
+});
+
+//Custom MiddleWare 2
+app.Use(async(context,next)=> 
+{
+    Console.WriteLine("the request is still coming in ");
+    await next(context);
+    Console.WriteLine("the request is going out ");
+});
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
