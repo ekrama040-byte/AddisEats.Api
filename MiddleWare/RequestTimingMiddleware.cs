@@ -3,7 +3,7 @@ public class RequestTimigMiddleware
 {
     private readonly RequestDelegate _next;
     private readonly ILogger<RequestTimigMiddleware> _logger;
-    public RequestTimigMiddleware(RequestDelegate next, ILogger<RequestTimigMiddleware> logger)
+    public RequestTimingMiddleware(RequestDelegate next, ILogger<RequestTimigMiddleware> logger)
     {
         _next = next;
         _logger = logger;
